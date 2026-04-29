@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/shortlink_db?useUnicode=true&characterEncoding=utf8
+    username: root
+    password: 123456
+
+  jpa:
+    hibernate:
+      ddl-auto: update  # ????????? update ???
+    show-sql: true     # ????? SQL
+    properties:
+      hibernate:
+        format_sql: true  # ??? SQL
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 5000
+      password: 123456
+
+
+jwt:
+  secret: 38fdc1e9a5467bc289e7d31f0a2b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0  # 密钥随便改长一点
+  expiration: 86400000  # 24小时过期
+
+  # 日志配置
+logging:
+  level:
+    root: info
+    com.zaxxer.hikari: info
+    org.springframework.web: info
+    org.hibernate.sql: debug
+
+
+
+
+
+
