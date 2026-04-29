@@ -31,6 +31,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/login", "/api/register").permitAll()
                         .requestMatchers("/api/test/cache").permitAll()
                         .requestMatchers("/api/link/{shortCode}").permitAll()
+                        .requestMatchers("/api/user/reset").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
